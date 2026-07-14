@@ -1,0 +1,10 @@
+{
+  "name": "blackhole",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-14",
+  "assets": { "directory": "public" },
+  "routes": [
+    { "pattern": "blackhole.vaked.dev", "zone_id": "4284a1cdbb942ae17cc465a587661cb9" }
+  ],
+  "observability": { "enabled": false }
+}
