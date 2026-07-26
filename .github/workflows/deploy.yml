@@ -1,0 +1,20 @@
+name: deploy
+# Push-to-deploy for blackhole.vaked.dev — a Cloudflare WORKER (worker.js +
+# assets in public/, route blackhole.vaked.dev). So this is `wrangler deploy`,
+# not pages deploy. Config lives in wrangler.jsonc.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: deploy worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
